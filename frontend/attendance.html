@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Take Attendance · Face Attendance System</title>
+  <link rel="stylesheet" href="assets/css/style.css">
+</head>
+
+<body>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <div class="brand"><span class="dot"></span> Face Attendance</div>
+      <a class="nav-link" href="dashboard.html">Dashboard</a>
+      <a class="nav-link active" href="attendance.html">Take Attendance</a>
+      <a class="nav-link" href="register.html">Register Student</a>
+      <a class="nav-link" href="history.html">History</a>
+      <a class="nav-link" href="reports.html">Reports</a>
+      <a class="nav-link" href="settings.html">Settings</a>
+      <div class="sidebar-footer">
+        <a class="nav-link" href="#" onclick="logout()">Log out</a>
+      </div>
+    </aside>
+
+    <main class="main">
+      <div class="page-header">
+        <div>
+          <div class="eyebrow">Live scan</div>
+          <h1>Take attendance</h1>
+          <p>Students step into frame one at a time to be marked present.</p>
+        </div>
+        <label class="field" style="margin:0;min-width:200px;">
+          <input type="text" id="class-filter" placeholder="Filter by class (optional)">
+        </label>
+      </div>
+
+      <div class="card" style="max-width:560px;margin:0 auto;">
+        <div class="scanner" id="scanner">
+          <video id="video" autoplay muted playsinline></video>
+          <div class="corner tl"></div>
+          <div class="corner tr"></div>
+          <div class="corner bl"></div>
+          <div class="corner br"></div>
+          <div class="scan-line" id="scan-line"></div>
+        </div>
+        <div class="scan-status" id="scan-status">Starting camera…</div>
+        <div style="display:flex;gap:10px;justify-content:center;margin-top:14px;">
+          <button class="btn btn-primary" id="scan-btn">Scan face</button>
+          <button class="btn btn-outline" id="auto-btn">Enable auto-scan</button>
+        </div>
+      </div>
+
+      <div class="card" style="max-width:560px;margin:20px auto 0;">
+        <h3>Last check-ins this session</h3>
+        <div class="table-scroll">
+          <table>
+            <thead>
+              <tr>
+                <th>Name</th>
+                <th>Roll No.</th>
+                <th>Time</th>
+                <th>Confidence</th>
+              </tr>
+            </thead>
+            <tbody id="session-body">
+              <tr>
+                <td colspan="4" style="color:var(--text-muted)">No scans yet.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <canvas id="canvas" style="display:none;"></canvas>
+  <script src="assets/js/api.js"></script>
+  <script src="assets/js/auth.js"></script>
+  <script src="assets/js/attendance.js"></script>
+</body>
+
+</html>

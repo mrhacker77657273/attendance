@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dashboard · Face Attendance System</title>
+  <link rel="stylesheet" href="assets/css/style.css">
+</head>
+
+<body>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <div class="brand"><span class="dot"></span> Face Attendance</div>
+      <a class="nav-link active" href="dashboard.html">Dashboard</a>
+      <a class="nav-link" href="attendance.html">Take Attendance</a>
+      <a class="nav-link" href="register.html">Register Student</a>
+      <a class="nav-link" href="history.html">History</a>
+      <a class="nav-link" href="reports.html">Reports</a>
+      <a class="nav-link" href="settings.html">Settings</a>
+      <div class="sidebar-footer">
+        <a class="nav-link" href="#" onclick="logout()">Log out</a>
+      </div>
+    </aside>
+
+    <main class="main">
+      <div class="page-header">
+        <div>
+          <div class="eyebrow">Overview</div>
+          <h1>Today's snapshot</h1>
+          <p id="today-date"></p>
+        </div>
+        <a href="attendance.html" class="btn btn-primary">Start scanning</a>
+      </div>
+
+      <div class="stat-grid">
+        <div class="stat-card">
+          <div class="value" id="stat-total">–</div>
+          <div class="label">Total students</div>
+        </div>
+        <div class="stat-card accent">
+          <div class="value" id="stat-present">–</div>
+          <div class="label">Present today</div>
+        </div>
+        <div class="stat-card amber">
+          <div class="value" id="stat-late">–</div>
+          <div class="label">Late</div>
+        </div>
+        <div class="stat-card danger">
+          <div class="value" id="stat-absent">–</div>
+          <div class="label">Absent</div>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3>Recent check-ins</h3>
+        <div class="table-scroll">
+          <table>
+            <thead>
+              <tr>
+                <th>Roll No.</th>
+                <th>Name</th>
+                <th>Time</th>
+                <th>Method</th>
+                <th>Status</th>
+              </tr>
+            </thead>
+            <tbody id="recent-body">
+              <tr>
+                <td colspan="5" style="color:var(--text-muted)">Loading…</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <script src="assets/js/api.js"></script>
+  <script src="assets/js/auth.js"></script>
+  <script src="assets/js/dashboard.js"></script>
+</body>
+
+</html>

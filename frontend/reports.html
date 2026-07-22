@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Reports · Face Attendance System</title>
+  <link rel="stylesheet" href="assets/css/style.css">
+</head>
+
+<body>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <div class="brand"><span class="dot"></span> Face Attendance</div>
+      <a class="nav-link" href="dashboard.html">Dashboard</a>
+      <a class="nav-link" href="attendance.html">Take Attendance</a>
+      <a class="nav-link" href="register.html">Register Student</a>
+      <a class="nav-link" href="history.html">History</a>
+      <a class="nav-link active" href="reports.html">Reports</a>
+      <a class="nav-link" href="settings.html">Settings</a>
+      <div class="sidebar-footer">
+        <a class="nav-link" href="#" onclick="logout()">Log out</a>
+      </div>
+    </aside>
+
+    <main class="main">
+      <div class="page-header">
+        <div>
+          <div class="eyebrow">Insights</div>
+          <h1>Daily report</h1>
+          <p>Summary of who was present, late, or absent.</p>
+        </div>
+        <a href="#" class="btn btn-outline" id="export-btn">Export CSV</a>
+      </div>
+
+      <div class="card" style="margin-bottom:20px;">
+        <div style="display:flex;gap:16px;align-items:flex-end;flex-wrap:wrap;">
+          <div class="field" style="margin:0;">
+            <label for="report-date">Date</label>
+            <input type="date" id="report-date">
+          </div>
+          <div class="field" style="margin:0;">
+            <label for="report-class">Class (optional)</label>
+            <input type="text" id="report-class" placeholder="e.g. 10-A">
+          </div>
+          <button class="btn btn-primary" id="load-report-btn">Load report</button>
+        </div>
+      </div>
+
+      <div class="stat-grid">
+        <div class="stat-card">
+          <div class="value" id="r-total">–</div>
+          <div class="label">Total students</div>
+        </div>
+        <div class="stat-card accent">
+          <div class="value" id="r-present">–</div>
+          <div class="label">Present</div>
+        </div>
+        <div class="stat-card amber">
+          <div class="value" id="r-late">–</div>
+          <div class="label">Late</div>
+        </div>
+        <div class="stat-card danger">
+          <div class="value" id="r-absent">–</div>
+          <div class="label">Absent</div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="table-scroll">
+          <table>
+            <thead>
+              <tr>
+                <th>Roll No.</th>
+                <th>Name</th>
+                <th>Status</th>
+                <th>Time</th>
+              </tr>
+            </thead>
+            <tbody id="report-body">
+              <tr>
+                <td colspan="4" style="color:var(--text-muted)">Choose a date and load a report.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <script src="assets/js/api.js"></script>
+  <script src="assets/js/auth.js"></script>
+  <script src="assets/js/reports.js"></script>
+</body>
+
+</html>

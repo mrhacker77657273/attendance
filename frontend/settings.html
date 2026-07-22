@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Settings · Face Attendance System</title>
+  <link rel="stylesheet" href="assets/css/style.css">
+</head>
+
+<body>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <div class="brand"><span class="dot"></span> Face Attendance</div>
+      <a class="nav-link" href="dashboard.html">Dashboard</a>
+      <a class="nav-link" href="attendance.html">Take Attendance</a>
+      <a class="nav-link" href="register.html">Register Student</a>
+      <a class="nav-link" href="history.html">History</a>
+      <a class="nav-link" href="reports.html">Reports</a>
+      <a class="nav-link active" href="settings.html">Settings</a>
+      <div class="sidebar-footer">
+        <a class="nav-link" href="#" onclick="logout()">Log out</a>
+      </div>
+    </aside>
+
+    <main class="main">
+      <div class="page-header">
+        <div>
+          <div class="eyebrow">Manage</div>
+          <h1>Student roster</h1>
+          <p>View and remove enrolled students.</p>
+        </div>
+      </div>
+
+      <div class="card" style="margin-bottom:20px;">
+        <div class="field" style="margin:0;max-width:280px;">
+          <label for="roster-class">Filter by class</label>
+          <input type="text" id="roster-class" placeholder="e.g. 10-A">
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="table-scroll">
+          <table>
+            <thead>
+              <tr>
+                <th>Roll No.</th>
+                <th>Name</th>
+                <th>Class</th>
+                <th>Email</th>
+                <th></th>
+              </tr>
+            </thead>
+            <tbody id="roster-body">
+              <tr>
+                <td colspan="5" style="color:var(--text-muted)">Loading…</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <script src="assets/js/api.js"></script>
+  <script src="assets/js/auth.js"></script>
+  <script src="assets/js/settings.js"></script>
+</body>
+
+</html>

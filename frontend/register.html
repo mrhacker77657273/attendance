@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Register Student · Face Attendance System</title>
+  <link rel="stylesheet" href="assets/css/style.css">
+</head>
+
+<body>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <div class="brand"><span class="dot"></span> Face Attendance</div>
+      <a class="nav-link" href="dashboard.html">Dashboard</a>
+      <a class="nav-link" href="attendance.html">Take Attendance</a>
+      <a class="nav-link active" href="register.html">Register Student</a>
+      <a class="nav-link" href="history.html">History</a>
+      <a class="nav-link" href="reports.html">Reports</a>
+      <a class="nav-link" href="settings.html">Settings</a>
+      <div class="sidebar-footer">
+        <a class="nav-link" href="#" onclick="logout()">Log out</a>
+      </div>
+    </aside>
+
+    <main class="main">
+      <div class="page-header">
+        <div>
+          <div class="eyebrow">Enrollment</div>
+          <h1>Register a student</h1>
+          <p>Capture one clear, front-facing photo to enroll a new face.</p>
+        </div>
+      </div>
+
+      <div class="register-grid">
+        <div class="card">
+          <div class="scanner" id="scanner">
+            <video id="video" autoplay muted playsinline></video>
+            <canvas id="canvas" style="display:none;"></canvas>
+            <div class="corner tl"></div>
+            <div class="corner tr"></div>
+            <div class="corner bl"></div>
+            <div class="corner br"></div>
+            <div class="scan-line" id="scan-line" style="display:none;"></div>
+          </div>
+          <div class="scan-status" id="cam-status">Starting camera…</div>
+          <div style="display:flex;gap:10px;justify-content:center;margin-top:12px;">
+            <button class="btn btn-outline" id="capture-btn">Capture photo</button>
+            <button class="btn btn-outline" id="retake-btn" style="display:none;">Retake</button>
+          </div>
+        </div>
+
+        <div class="card">
+          <h3>Student details</h3>
+          <form id="register-form">
+            <div class="field">
+              <label for="name">Full name</label>
+              <input type="text" id="name" required placeholder="e.g. Aarav Sharma">
+            </div>
+            <div class="field">
+              <label for="roll">Roll number</label>
+              <input type="text" id="roll" required placeholder="e.g. 10A-24">
+            </div>
+            <div class="field">
+              <label for="class">Class / Section</label>
+              <input type="text" id="class" required placeholder="e.g. 10-A">
+            </div>
+            <div class="field">
+              <label for="stu-email">Email (optional)</label>
+              <input type="email" id="stu-email" placeholder="student@school.edu">
+            </div>
+            <div class="error-msg" id="form-error"></div>
+            <button type="submit" class="btn btn-primary btn-block" id="submit-btn" disabled>
+              Capture a photo first
+            </button>
+          </form>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <script src="assets/js/api.js"></script>
+  <script src="assets/js/auth.js"></script>
+  <script src="assets/js/register.js"></script>
+</body>
+
+</html>
