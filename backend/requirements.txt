@@ -1,0 +1,21 @@
+fastapi==0.111.0
+uvicorn[standard]==0.30.1
+python-multipart==0.0.9
+pydantic==2.7.4
+face_recognition==1.3.0
+opencv-python-headless==4.10.0.84
+numpy==1.26.4
+python-jose[cryptography]==3.3.0
+passlib[bcrypt]==1.7.4
+python-dotenv==1.0.1
+Pillow==10.4.0
+
+# NOTE on face_recognition:
+# face_recognition depends on dlib, which needs to compile from source on
+# most systems (CMake + a C++ compiler are required).
+#   Ubuntu/Debian:  sudo apt-get install -y build-essential cmake libopenblas-dev liblapack-dev
+#   Windows:        install "Visual Studio Build Tools" + CMake first
+#   Then:           pip install -r requirements.txt
+# If you'd rather avoid compiling dlib, swap face_recognition for the
+# `deepface` package (pip install deepface) and adjust services/face_service.py
+# accordingly - the rest of the app (routes, Firestore schema, JWT) doesn't change.
